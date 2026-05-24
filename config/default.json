@@ -1,0 +1,35 @@
+{
+  "model": "mimo-v2.5-pro",
+  "base_url": "https://api.xiaomimimo.com/v1",
+  "max_tokens": 8192,
+  "temperature": 0.1,
+  "reasoning_effort": "high",
+  "agents": {
+    "detector": {"max_tokens": 4096, "temperature": 0.0},
+    "reproducer": {"max_tokens": 6144, "temperature": 0.2},
+    "analyzer": {"max_tokens": 8192, "temperature": 0.1},
+    "fixer": {"max_tokens": 8192, "temperature": 0.3},
+    "coordinator": {"max_tokens": 4096, "temperature": 0.1}
+  },
+  "pipeline": {
+    "max_retries": 3,
+    "timeout_seconds": 120,
+    "parallel_agents": true,
+    "consensus_threshold": 0.7
+  },
+  "detection": {
+    "languages": ["python", "javascript", "typescript", "java", "go", "rust"],
+    "severity_levels": ["critical", "high", "medium", "low", "info"],
+    "pattern_categories": [
+      "security", "performance", "memory_leak", "race_condition",
+      "null_pointer", "type_error", "logic_error", "resource_leak",
+      "concurrency", "injection", "xss", "ssrf"
+    ]
+  },
+  "output": {
+    "format": "json",
+    "include_source": true,
+    "include_diff": true,
+    "include_reasoning_chain": true
+  }
+}
